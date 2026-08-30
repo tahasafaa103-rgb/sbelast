@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medical Students Survey</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,Arial;background:#f5f8fc;color:#0b1220}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(2px)}
+body:before{width:330px;height:330px;top:-120px;left:-100px;background:radial-gradient(circle,#1683ff55,transparent 68%)}
+body:after{width:380px;height:380px;right:-150px;bottom:-180px;background:radial-gradient(circle,#0a5bea44,transparent 70%)}
+.hidden{display:none!important}.screen{min-height:100vh;padding:12px;display:flex;align-items:center;justify-content:center}.card{width:min(720px,100%);background:#fff;border-radius:25px;box-shadow:0 18px 55px #102d5018;border:1px solid #e3eaf3;overflow:hidden}
+.welcome{min-height:calc(100vh - 24px);padding:30px 22px;text-align:center;color:#fff;background:linear-gradient(145deg,#061323,#0b203b 60%,#06101e);position:relative;display:flex;flex-direction:column;justify-content:center}
+.welcome:before{content:"";position:absolute;width:270px;height:270px;border:1px solid #1683ff66;border-radius:50%;top:-150px;left:-100px;box-shadow:520px 650px 0 70px #1683ff0b}
+.logo{width:78px;height:78px;margin:0 auto 17px;border-radius:23px;display:grid;place-items:center;color:#1683ff;font-size:40px;background:#0878ff18;border:1px solid #1683ff66}
+h1{font-size:24px;line-height:1.6;margin:0 auto 10px;max-width:640px}.subtitle{font-size:13px;line-height:1.9;color:#d9e6f8;max-width:610px;margin:0 auto}
+.by{margin:18px auto;padding:13px 18px;border:1px solid #9fc8ff33;background:#ffffff0a;border-radius:18px;max-width:460px}.by b{color:#1683ff;font-size:17px}.names{font-size:12px;line-height:1.75;margin-top:5px}
+.meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:5px 0 15px}.pill{font-size:11px;padding:7px 11px;border:1px solid #9fc8ff33;border-radius:99px;color:#d9e6f8}
+button{font-family:inherit;cursor:pointer}.primary{border:0;color:#fff;background:linear-gradient(135deg,#0878ff,#075de8);border-radius:16px;padding:14px 20px;font-size:16px;font-weight:700;box-shadow:0 10px 25px #0069ff30;transition:.2s}.primary:hover{transform:translateY(-2px)}.start{width:min(430px,100%);margin:auto}.hint{font-size:10px;color:#aebed2;margin-top:8px}
+.form{padding:20px 17px}.top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px}.progress{height:7px;background:#edf1f7;border-radius:20px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#1683ff,#075de8);transition:.35s}
+.question{padding:23px 4px 7px;animation:in .25s ease}.qtitle{font-size:19px;line-height:1.7;margin:0 0 7px}.note{font-size:11px;color:#667085;line-height:1.7;margin-bottom:15px}
+.options{display:grid;gap:10px}.option{padding:13px 14px;border:1px solid #e3e9f1;border-radius:15px;display:flex;align-items:center;gap:10px;background:#fff;transition:.18s}.option:hover{border-color:#9fc8ff;transform:translateX(-2px)}.option.sel{border-color:#2787ff;background:#f2f7ff;border-right:3px solid #0878ff}.radio{width:20px;height:20px;border:2px solid #b9c3d0;border-radius:50%}.sel .radio{border-color:#0878ff;position:relative}.sel .radio:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#0878ff}
+.input{width:100%;padding:14px;border:1px solid #e0e7ef;border-radius:15px;font:inherit;outline:0}
+.age-slider-wrap{padding:10px 4px 4px}
+.age-value{width:max-content;min-width:95px;margin:0 auto 22px;padding:9px 18px;border-radius:14px;background:#f2f7ff;color:#075de8;font-size:19px;font-weight:800;text-align:center}
+.age-slider{width:100%;height:7px;appearance:none;-webkit-appearance:none;border-radius:20px;background:linear-gradient(90deg,#1683ff 0%,#1683ff 0%,#e6edf5 0%,#e6edf5 100%);outline:none;cursor:pointer}
+.age-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:23px;height:23px;border-radius:50%;background:#0878ff;border:4px solid #fff;box-shadow:0 3px 12px #0878ff55;cursor:pointer}
+.age-slider::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:#0878ff;border:4px solid #fff;box-shadow:0 3px 12px #0878ff55;cursor:pointer}
+.age-scale{display:flex;justify-content:space-between;margin-top:10px;color:#667085;font-size:10px}
+.input:focus{border-color:#2787ff;box-shadow:0 0 0 4px #2787ff12}.error{color:#d92d20;font-size:11px;min-height:18px;margin-top:8px}.nav{display:flex;gap:10px;margin-top:18px}.nav>*{flex:1}.secondary{border:1px solid #d7e0eb;background:#fff;color:#26364c;border-radius:15px;font-weight:700}
+.anim,.wait{position:fixed;inset:0;z-index:20;background:#06122366;backdrop-filter:blur(5px);display:grid;place-items:center}.spinner{width:72px;height:72px;border-radius:50%;border:3px solid #ffffff55;border-top-color:#1683ff;border-right-color:#fff;animation:spin .8s linear infinite}.wait{z-index:50;color:#fff;text-align:center}.waitbox{width:90%;max-width:350px}.wait .spinner{margin:auto auto 20px}.wait h2{font-size:21px;margin:0 0 5px}.wait p{font-size:12px;color:#d7e3f2;line-height:1.8}.done{text-align:center;padding:50px 25px}.check{width:86px;height:86px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#eaf4ff;color:#0878ff;font-size:43px}.done h2{margin:0;font-size:25px}.done p{color:#667085;line-height:1.9;font-size:13px}
+@keyframes in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}
+</style></head><body>
+<section id="welcome" class="screen"><div class="card welcome">
+<div class="logo">♥</div>
+<h1>Association Between Body Mass Index and Mental Health Status Among Medical Students</h1>
+<p class="subtitle">استبيان بحثي مخصص لطلبة الطب يهدف إلى دراسة العلاقة بين مؤشر كتلة الجسم والصحة النفسية والعوامل الحياتية المؤثرة فيها.</p>
+<div class="by"><b>By :</b><div class="names">حوراء عماد<br>رانيا فراس<br>دنيا احمد<br>دينة علاء<br>تبارك فاضل<br>هبة فاضل<br>حوراء عبد المهيمن<br>مرتضى محسن<br>محمد رضا احمد<br>حسين احمد<br>عبد الله علاء</div></div>
+<div class="meta"><span class="pill">🔒 سرية تامة</span><span class="pill">⏱ حوالي 3 دقائق</span><span class="pill">📚 للبحث العلمي</span></div>
+<p class="subtitle" style="font-size:11px;margin-bottom:14px">المشاركة طوعية بالكامل. لا يتطلب الاستبيان الاسم أو معلومات شخصية تحدد هويتك. تستخدم الإجابات لأغراض البحث العلمي فقط. إكمال الاستبيان يُعد موافقة منك على المشاركة.</p>
+<button class="primary start" onclick="start()">ابدأ الاستبيان ←</button><div class="hint">اضغط للبدء والمتابعة سؤالاً بعد سؤال</div>
+</div></section>
+<section id="form" class="screen hidden"><div class="card form">
+<div class="top"><span id="pt"></span><span id="pc"></span></div><div class="progress"><div id="bar" class="bar"></div></div><div id="qa"></div>
+</div></section>
+<section id="done" class="screen hidden"><div class="card done"><div class="check">✓</div><h2>تم إرسال الاستبيان بنجاح</h2><p>شكراً جزيلاً لمشاركتك ووقتك. تم حفظ إجاباتك لأغراض البحث العلمي.</p></div></section>
+<div id="anim" class="anim hidden"><div class="spinner"></div></div>
+<div id="wait" class="wait hidden"><div class="waitbox"><div class="spinner"></div><h2>يرجى الانتظار</h2><p>جاري إرسال النتائج وحفظ إجاباتك...<br>يرجى عدم إغلاق الصفحة حتى يكتمل الإرسال.</p></div></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyhqbpfc6etb9N7hJnXL4NRcIPBct8GgrJvg-Yn_XwaNg36OddnE9HzfON6wR53q9HaAw/exec";
+const Q=[
+["Q1_Age","العمر","age"],["Q2_Sex","الجنس","o",["ذكر","أنثى"]],
+["Q4_Height_cm","الطول","n","يرجى كتابة الرقم فقط بالسنتيمتر (مثلاً: 165 أو 175)"],
+["Q5_Weight_kg","الوزن","n","يرجى كتابة الرقم فقط بالكيلوغرام (مثلاً: 60 أو 85)"],
+["Q6_Weight_Perception","كيف تصف وزنك الحالي ؟","o",["أقل من الوزن الطبيعي","ضمن الوزن الطبيعي","أعلى من الوزن الطبيعي","أعلى بكثير من الوزن الطبيعي"]],
+["Q7_Weight_Change","هل مررت بتغيير ملحوظ في وزنك خلال آخر 6 أشهر؟","o",["فقدان وزن","اكتساب وزن","تقلبات (اكتساب وفقدان)","لا يوجد تغيير"]],
+["Q8_Stress_Anxiety","خلال الأسبوعين الماضيين، هل شعرت بالتوتر أو القلق؟","o",["نادراً / لا أستحضر","أحياناً","غالباً","دائماً"]],
+["Q9_Emotional_Control","خلال الأسبوعين الماضيين، هل واجهت صعوبة في ضبط أعصابك أو السيطرة على انفعالاتك؟","o",["نادراً","أحياناً","غالباً","دائماً"]],
+["Q10_Frustration","خلال الأسبوعين الماضيين، هل شعرت بالإحباط، (الحزن، أو اليأس)؟","o",["نادراً","أحياناً","غالباً","دائماً"]],
+["Q11_Loss_Of_Interest","خلال الأسبوعين الماضيين، هل شعرت بفقدان الرغبة أو المتعة في ممارسة أنشطتك اليومية؟","o",["نادراً / لا أستحضر","أحياناً","غالباً","دائماً"]],
+["Q12_Mental_Health","كيف تقيم صحتك النفسية بشكل عام؟","o",["رائعة","جيدة","سيئة","سيئة جداً"]],
+["Q13_Stress_Management","خلال الشهر الماضي، هل واجهت صعوبة في التعامل مع الضغوط والتوتر والتراكمات؟","o",["لا، لم أواجه صعوبة","صعوبة خفيفة","صعوبة كبيرة"]],
+["Q14_Sleep","كم عدد ساعات النوم التي تحصل عليها يومياً في الحالة الطبيعية؟","o",["أقل من 5 ساعات","من 5 إلى 6 ساعات","من 7 إلى 8 ساعات","أكثر من 8 ساعات"]],
+["Q15_Physical_Activity","كم مرة في الأسبوع تمارس نشاطاً بدنياً لمدة 30 دقيقة على الأقل؟","o",["ولا مرة (خامل/ة)","1 - 2 مرة في الأسبوع","3 - 4 مرات في الأسبوع","5 مرات أو أكثر في الأسبوع"]],
+["Q16_Diet","كيف تصف نظامك الغذائي الحالي؟","o",["صحي","صحي إلى حد ما","غير صحي إلى حد ما","غير صحي","لا أستطيع التحديد"]],
+["Q17_Fast_Food","كم مرة تتناول الوجبات السريعة أو الأغذية المصنعة في الأسبوع؟","o",["نادراً أو أبداً","1 - 2 مرة","3 - 4 مرات","5 مرات أو أكثر"]],
+["Q18_Nicotine","هل تدخن أو تستهلك أي منتجات تحتوي على النيكوتين (سجائر، أركيلة، فيب... إلخ)؟","o",["نعم","لا"]],
+["Q19_Stress_Interference","هل يعيقك الضغط النفسي الناتج عن مشاكل أو ديون تشتت أدائك في عملك/دراستك أو ممارستك للحياة اليومية؟","o",["لا يعيق","يعيق بدرجة بسيطة","يعيق بدرجة كبيرة"]],
+["Q20_Chronic_Disease","هل تعاني من أي أمراض مزمنة تؤثر على وزنك أو حالتك الصحية؟","c",["نعم","لا"],"Q20_Chronic_Disease_Name","اكتب اسم المرض"],
+["Q21_Medication","هل تستهلك بانتظام أي أدوية أو عقاقير قد تؤثر على وزنك أو حالتك الصحية؟","c",["نعم","لا"],"Q21_Medication_Name","اكتب اسم الدواء"]
+];
+let i=0,A={};
+function start(){welcome.classList.add("hidden");form.classList.remove("hidden");render()}
+function updateAgeSlider(){
+ const el=document.getElementById("ans");
+ const val=document.getElementById("ageVal");
+ if(!el||el.type!=="range") return;
+ const pct=((Number(el.value)-18)/(25-18))*100;
+ el.style.background=`linear-gradient(90deg,#1683ff 0%,#1683ff ${pct}%,#e6edf5 ${pct}%,#e6edf5 100%)`;
+ if(val) val.textContent=el.value;
+}
+function render(){
+ let q=Q[i],h=`<div class="question"><h2 class="qtitle">${q[1]} <span style="color:#0878ff">*</span></h2>`;
+ if(q[3]&&q[2]!="o")h+=`<div class="note">${q[3]}</div>`;
+ if(q[2]=="age")h+=`
+<div class="age-slider-wrap">
+  <div class="age-value"><span id="ageVal">${A[q[0]]||"18"}</span> سنة</div>
+  <input id="ans" class="age-slider" type="range" min="18" max="25" step="1" value="${A[q[0]]||"18"}"
+    oninput="document.getElementById('ageVal').textContent=this.value">
+  <div class="age-scale"><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span></div>
+</div>`;
+ else if(q[2]=="n")h+=`<input id="ans" class="input" type="number" min="0.1" step="any" placeholder="${q[3].includes("كيلوغرام")?"مثال: 75":"مثال: 170"}" value="${A[q[0]]||""}">`;
+ else h+=`<div class="options">${q[3].map(x=>`<div class="option ${A[q[0]]==x?"sel":""}" onclick="pick(this,'${x.replaceAll("'","&#39;")}')"><span class="radio"></span><span>${x}</span></div>`).join("")}</div>`;
+ if(q[2]=="c"&&A[q[0]]=="نعم")h+=`<input id="detail" class="input" style="margin-top:13px" placeholder="${q[5]}" value="${A[q[4]]||""}">`;
+ h+=`<div id="err" class="error"></div><div class="nav">${i?'<button class="secondary" onclick="prev()">السابق</button>':'<span></span>'}<button class="primary" onclick="next()">${i==Q.length-1?"إرسال الاستبيان":"التالي ←"}</button></div></div>`;
+ qa.innerHTML=h;pt.textContent=`السؤال ${i+1} من ${Q.length}`;pc.textContent=Math.round((i+1)/Q.length*100)+"%";bar.style.width=((i+1)/Q.length*100)+"%";updateAgeSlider();
+}
+function pick(e,v){A[Q[i][0]]=v;document.querySelectorAll(".option").forEach(x=>x.classList.remove("sel"));e.classList.add("sel");if(Q[i][2]=="c"){setTimeout(render,120)}}
+function valid(){
+ let q=Q[i],e=document.getElementById("ans"),er=document.getElementById("err");
+ if(q[2]=="o"||q[2]=="c"){if(!A[q[0]]){er.textContent="يرجى اختيار إجابة.";return false}}
+ else{let v=e.value.trim();if(!v){er.textContent="يرجى إدخال الإجابة.";return false}if(q[2]=="age"&&(v<18||v>25)){er.textContent="العمر يجب أن يكون بين 18 و25 سنة.";return false}A[q[0]]=v}
+ if(q[2]=="c"&&A[q[0]]=="نعم"){let d=document.getElementById("detail");if(!d||!d.value.trim()){er.textContent="يرجى كتابة الاسم قبل المتابعة.";return false}A[q[4]]=d.value.trim()}
+ return true}
+function next(){if(!valid())return;if(i==Q.length-1){send();return}i++;if(i%2==0){anim.classList.remove("hidden");setTimeout(()=>{anim.classList.add("hidden");render()},400)}else render()}
+function prev(){if(i){i--;render()}}
+async function send(){
+ wait.classList.remove("hidden");
+ try{
+   // Send the final answers using the exact column IDs used by the current
+   // Google Sheet, while also keeping the old IDs as aliases for any legacy
+   // columns. This prevents answers from disappearing after the professional-
+   // status question was removed.
+   const payload={...A};
+
+   const aliases={
+     Q4_Height_cm:"Q3_Height_cm",
+     Q5_Weight_kg:"Q4_Weight_kg",
+     Q6_Weight_Perception:"Q5_Weight_Perception",
+     Q7_Weight_Change:"Q6_Weight_Change",
+     Q8_Stress_Anxiety:"Q7_Stress_Anxiety",
+     Q9_Emotional_Control:"Q8_Emotional_Control",
+     Q10_Frustration:"Q9_Frustration",
+     Q11_Loss_Of_Interest:"Q10_Loss_Of_Interest",
+     Q12_Mental_Health:"Q11_Mental_Health",
+     Q13_Stress_Management:"Q12_Stress_Management",
+     Q14_Sleep:"Q13_Sleep",
+     Q15_Physical_Activity:"Q14_Physical_Activity",
+     Q16_Diet:"Q15_Diet",
+     Q17_Fast_Food:"Q16_Fast_Food",
+     Q18_Nicotine:"Q17_Nicotine",
+     Q19_Stress_Interference:"Q18_Stress_Interference",
+     Q20_Chronic_Disease:"Q19_Chronic_Disease",
+     Q20_Chronic_Disease_Name:"Q19_Chronic_Disease_Name",
+     Q21_Medication:"Q20_Medication",
+     Q21_Medication_Name:"Q20_Medication_Name"
+   };
+
+   Object.keys(aliases).forEach(k=>{
+     if(payload[k]!==undefined) payload[aliases[k]]=payload[k];
+   });
+
+   await fetch(API,{
+     method:"POST",
+     mode:"no-cors",
+     headers:{"Content-Type":"text/plain;charset=utf-8"},
+     body:JSON.stringify(payload)
+   });
+
+   setTimeout(()=>{
+     wait.classList.add("hidden");
+     form.classList.add("hidden");
+     done.classList.remove("hidden");
+   },650);
+ }catch(e){
+   wait.classList.add("hidden");
+   alert("تعذر الإرسال. يرجى المحاولة مرة أخرى.");
+ }
+}
+</script></body></html>
